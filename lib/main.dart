@@ -7,6 +7,7 @@ import 'providers/leave_provider.dart';
 import 'providers/payroll_provider.dart';
 import 'providers/department_provider.dart';
 import 'providers/announcement_provider.dart';
+import 'providers/recruitment_provider.dart';
 import 'screens/auth/splash_screen.dart';
 import 'utils/constants.dart';
 
@@ -28,6 +29,7 @@ class HRISApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => PayrollProvider()),
         ChangeNotifierProvider(create: (_) => DepartmentProvider()),
         ChangeNotifierProvider(create: (_) => AnnouncementProvider()),
+        ChangeNotifierProvider(create: (_) => RecruitmentProvider()),
       ],
       child: MaterialApp(
         title: AppStrings.appName,

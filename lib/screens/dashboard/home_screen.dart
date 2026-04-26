@@ -7,6 +7,7 @@ import '../../providers/leave_provider.dart';
 import '../../providers/payroll_provider.dart';
 import '../../providers/department_provider.dart';
 import '../../providers/announcement_provider.dart';
+import '../../providers/recruitment_provider.dart';
 import '../../utils/constants.dart';
 import 'dashboard_screen.dart';
 import '../employee/employee_list_screen.dart';
@@ -17,6 +18,7 @@ import '../department/department_screen.dart';
 import '../announcement/announcement_screen.dart';
 import '../profile/profile_screen.dart';
 import '../auth/login_screen.dart';
+import '../recruitment/recruitment_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -51,6 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
     context.read<PayrollProvider>().loadPayrolls();
     context.read<DepartmentProvider>().loadDepartments();
     context.read<AnnouncementProvider>().loadAnnouncements();
+    context.read<RecruitmentProvider>().loadData();
   }
 
   @override
@@ -236,6 +239,17 @@ class _HomeScreenState extends State<HomeScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const DepartmentScreen()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.work_outline),
+            title: const Text('Rekrutmen'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const RecruitmentScreen()),
               );
             },
           ),
